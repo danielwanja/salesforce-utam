@@ -1,0 +1,24 @@
+{
+  "name": "recipes",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test -c playwright.config.ts",
+    "e2e:headed": "playwright test -c playwright.config.ts --headed"
+  },
+  "dependencies": {
+    "salesforce-utam": "*",
+    "salesforce-pageobjects": "^12.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  },
+  "nx": {
+    "targets": {
+      "e2e": {
+        "dependsOn": ["^build"]
+      }
+    }
+  }
+}

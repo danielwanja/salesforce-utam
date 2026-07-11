@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declarationMap": false,
+    "emitDeclarationOnly": false,
+    "lib": ["es2022", "dom"],
+    "types": ["node"]
+  },
+  "include": ["specs/**/*.ts", "playwright.config.ts"],
+  "references": [
+    {
+      "path": "../../packages/salesforce-utam"
+    }
+  ]
+}

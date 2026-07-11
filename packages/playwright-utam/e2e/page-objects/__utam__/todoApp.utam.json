@@ -1,0 +1,102 @@
+{
+  "description": {
+    "text": [
+      "Selector: utam-todo-app.",
+      "Test-only page object exercising shadow elements, compose methods, args, and filters."
+    ]
+  },
+  "root": true,
+  "selector": {
+    "css": "utam-todo-app"
+  },
+  "shadow": {
+    "elements": [
+      {
+        "name": "newTodoInput",
+        "public": true,
+        "type": ["editable", "actionable"],
+        "selector": {
+          "css": "input.new-todo"
+        }
+      },
+      {
+        "name": "addButton",
+        "public": true,
+        "type": ["clickable"],
+        "selector": {
+          "css": "button.add"
+        }
+      },
+      {
+        "name": "countLabel",
+        "selector": {
+          "css": "span.count"
+        }
+      },
+      {
+        "name": "todoItems",
+        "public": true,
+        "selector": {
+          "css": "li.todo-item",
+          "returnAll": true
+        }
+      },
+      {
+        "name": "todoItemByText",
+        "public": true,
+        "selector": {
+          "css": "li.todo-item",
+          "returnAll": true
+        },
+        "filter": {
+          "apply": "getText",
+          "findFirst": true,
+          "matcher": {
+            "type": "stringContains",
+            "args": [
+              {
+                "name": "text",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "methods": [
+    {
+      "name": "addItem",
+      "description": "Type a todo into the input and click the add button",
+      "compose": [
+        {
+          "element": "newTodoInput",
+          "apply": "clearAndType",
+          "args": [
+            {
+              "name": "text",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "element": "addButton",
+          "apply": "click"
+        }
+      ]
+    },
+    {
+      "name": "getCount",
+      "description": {
+        "text": ["Get the rendered item count"],
+        "return": "string"
+      },
+      "compose": [
+        {
+          "element": "countLabel",
+          "apply": "getText"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "playwright-utam",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@org/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "compile:pos": "utam -c e2e/utam.config.json",
+    "e2e": "npm run compile:pos && playwright test -c e2e/playwright.config.ts"
+  },
+  "dependencies": {
+    "@utam/core": "^3.3.0",
+    "@utam/loader": "^3.3.0",
+    "tslib": "^2.3.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "salesforce-pageobjects": "^12.0.0"
+  },
+  "nx": {
+    "targets": {
+      "e2e": {
+        "dependsOn": ["build"]
+      }
+    }
+  }
+}

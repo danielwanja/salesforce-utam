@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>lightning-accordion fixture</title>
+    <style>
+      lightning-accordion-section .content { display: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Accordion fixture</h1>
+    <lightning-accordion>
+      <lightning-accordion-section data-label="Section A">Content A</lightning-accordion-section>
+      <lightning-accordion-section data-label="Section B">Content B</lightning-accordion-section>
+      <lightning-accordion-section data-label="Section C">Content C</lightning-accordion-section>
+    </lightning-accordion>
+    <script>
+      // Minimal stand-in for the lightning-accordion-section LWC: same shadow DOM
+      // structure and slds class contract that the official UTAM page object targets.
+      class LightningAccordionSection extends HTMLElement {
+        connectedCallback() {
+          const label = this.getAttribute('data-label') || '';
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.innerHTML = `
+            <section class="slds-accordion__section">
+              <div class="slds-accordion__summary">
+                <button type="button">
+                  <span class="slds-accordion__summary-content">${label}</span>
+                </button>
+              </div>
+              <div class="slds-accordion__content"><slot></slot></div>
+            </section>`;
+          shadow.querySelector('button').addEventListener('click', () => {
+            shadow.querySelector('section').classList.toggle('slds-is-open');
+          });
+        }
+      }
+      customElements.define('lightning-accordion-section', LightningAccordionSection);
+      customElements.define('lightning-accordion', class extends HTMLElement {});
+    </script>
+  </body>
+</html>

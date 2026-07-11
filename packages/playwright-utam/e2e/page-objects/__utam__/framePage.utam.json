@@ -1,0 +1,19 @@
+{
+  "description": {
+    "text": ["Test-only page object exposing an iframe element for frame API coverage."]
+  },
+  "root": true,
+  "selector": {
+    "css": "div.frame-container"
+  },
+  "elements": [
+    {
+      "name": "todoFrame",
+      "public": true,
+      "type": "frame",
+      "selector": {
+        "css": "iframe"
+      }
+    }
+  ]
+}

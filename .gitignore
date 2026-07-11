@@ -48,3 +48,9 @@ Thumbs.db
 .nx/polygraph
 .nx/self-healing
 .nx/migrate-runs
+vitest.config.*.timestamp*
+# playwright & salesforce-utam
+test-results/
+playwright-report/
+.auth/
+**/__generated__/

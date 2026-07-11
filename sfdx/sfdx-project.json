@@ -1,0 +1,7 @@
+{
+  "name": "salesforce-utam",
+  "namespace": "",
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "63.0"
+}

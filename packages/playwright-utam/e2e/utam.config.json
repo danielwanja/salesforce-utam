@@ -1,0 +1,7 @@
+{
+  "pageObjectsRootDir": "page-objects",
+  "pageObjectsFileMask": ["**/__utam__/**/*.utam.json"],
+  "pageObjectsOutputDir": "__generated__",
+  "moduleTarget": "module",
+  "module": "playwright-utam-e2e"
+}
