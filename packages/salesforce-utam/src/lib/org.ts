@@ -25,6 +25,22 @@ interface SfOrgDisplayResult {
 }
 
 /**
+ * The sf CLI occasionally prepends warnings (e.g. update notices) to stdout,
+ * and colorizes JSON when FORCE_COLOR is set (Playwright sets it in workers).
+ * Strip ANSI codes and parse from the first brace to the last.
+ */
+function parseCliJson<T>(stdout: string): T {
+  // eslint-disable-next-line no-control-regex
+  const plain = stdout.replace(/\[[0-9;]*m/g, '');
+  const start = plain.indexOf('{');
+  const end = plain.lastIndexOf('}');
+  if (start === -1 || end === -1) {
+    throw new Error(`sf CLI did not return JSON: ${plain.slice(0, 200)}`);
+  }
+  return JSON.parse(plain.slice(start, end + 1)) as T;
+}
+
+/**
  * Run an sf CLI command and parse its JSON output.
  * Requires the Salesforce CLI (`npm install --global @salesforce/cli`).
  */
@@ -32,8 +48,9 @@ export async function runSfJson<T>(args: string[]): Promise<T> {
   try {
     const { stdout } = await execFileAsync('sf', [...args, '--json'], {
       maxBuffer: 50 * 1024 * 1024,
+      env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' },
     });
-    return JSON.parse(stdout) as T;
+    return parseCliJson<T>(stdout);
   } catch (error) {
     const err = error as NodeJS.ErrnoException & { stdout?: string; stderr?: string };
     if (err.code === 'ENOENT') {
@@ -45,7 +62,7 @@ export async function runSfJson<T>(args: string[]): Promise<T> {
     // sf exits non-zero but still prints JSON diagnostics on stdout.
     if (err.stdout) {
       try {
-        const parsed = JSON.parse(err.stdout) as { message?: string; name?: string };
+        const parsed = parseCliJson<{ message?: string; name?: string }>(err.stdout);
         throw new Error(`sf ${args.join(' ')} failed: ${parsed.message ?? err.stdout}`);
       } catch (parseError) {
         if (parseError instanceof SyntaxError) {
@@ -71,14 +88,30 @@ export async function getOrgConnection(targetOrg?: string): Promise<OrgConnectio
     args.push('--target-org', targetOrg);
   }
   const { result } = await runSfJson<SfOrgDisplayResult>(args);
-  if (!result?.accessToken || !result?.instanceUrl) {
+  if (!result?.instanceUrl) {
     throw new Error(
       `Could not resolve credentials for org '${targetOrg ?? '(default)'}' — ` +
         "authenticate it first with 'sf org login web'."
     );
   }
+  // Recent CLI versions redact the token in `org display`; fetch it explicitly.
+  let accessToken = result.accessToken;
+  if (!accessToken || accessToken.includes('REDACTED')) {
+    const tokenArgs = ['org', 'auth', 'show-access-token'];
+    if (targetOrg) {
+      tokenArgs.push('--target-org', targetOrg);
+    }
+    const tokenResult = await runSfJson<{ result: { accessToken: string } }>(tokenArgs);
+    accessToken = tokenResult.result?.accessToken;
+  }
+  if (!accessToken) {
+    throw new Error(
+      `Could not obtain an access token for org '${targetOrg ?? '(default)'}' — ` +
+        "re-authenticate with 'sf org login web'."
+    );
+  }
   return {
-    accessToken: result.accessToken,
+    accessToken,
     instanceUrl: result.instanceUrl.replace(/\/$/, ''),
     username: result.username,
     orgId: result.id,

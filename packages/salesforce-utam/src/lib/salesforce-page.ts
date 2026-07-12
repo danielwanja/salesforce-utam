@@ -25,6 +25,8 @@ export class SalesforcePage {
    */
   async login(startUrl = '/lightning/page/home'): Promise<void> {
     await this.page.goto(frontdoorUrl(this.org, startUrl), { waitUntil: 'domcontentloaded' });
+    // frontdoor.jsp chains several redirects before Lightning renders.
+    await this.page.waitForURL(/\/(lightning|one)\//, { timeout: 60_000 });
     await this.waitForReady();
   }
 
@@ -67,15 +69,18 @@ export class SalesforcePage {
     await this.page.waitForLoadState('load', { timeout });
     let settledSince: number | null = null;
     for (;;) {
-      const busy = await this.page.evaluate(() => {
-        const spinners = document.querySelectorAll<HTMLElement>(
-          '.slds-spinner, lightning-spinner, .loadingIndicator, .auraLoadingBox'
-        );
-        return [...spinners].some((spinner) => {
-          const rect = spinner.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0 && spinner.checkVisibility?.() !== false;
-        });
-      });
+      // Treat a destroyed execution context (in-flight navigation) as "busy".
+      const busy = await this.page
+        .evaluate(() => {
+          const spinners = document.querySelectorAll<HTMLElement>(
+            '.slds-spinner, lightning-spinner, .loadingIndicator, .auraLoadingBox'
+          );
+          return [...spinners].some((spinner) => {
+            const rect = spinner.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && spinner.checkVisibility?.() !== false;
+          });
+        })
+        .catch(() => true);
       const now = Date.now();
       if (!busy) {
         settledSince ??= now;

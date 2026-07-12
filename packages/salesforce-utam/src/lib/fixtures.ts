@@ -23,6 +23,15 @@ export interface SalesforceFixtures {
   sf: SalesforcePage;
 }
 
+/**
+ * Dependency-injection configs shipped with salesforce-pageobjects. Some
+ * official page objects (e.g. RecordHomeFlexipage2) are interfaces whose
+ * concrete implementation the UTAM loader resolves through these configs.
+ */
+export const SALESFORCE_INJECTION_CONFIGS = [
+  'salesforce-pageobjects/ui-global-components.config.json',
+];
+
 const connectionCache = new Map<string, Promise<OrgConnection>>();
 
 function cachedConnection(targetOrg?: string): Promise<OrgConnection> {
@@ -48,6 +57,10 @@ function cachedConnection(targetOrg?: string): Promise<OrgConnection> {
  * ```
  */
 export const test = utamTest.extend<SalesforceFixtures>({
+  // eslint-disable-next-line no-empty-pattern
+  utamOptions: async ({}, use) => {
+    await use({ injectionConfigs: SALESFORCE_INJECTION_CONFIGS });
+  },
   sfOptions: [{}, { option: true }],
   sfOrg: async ({ sfOptions }, use) => {
     await use(await cachedConnection(sfOptions.targetOrg));
