@@ -13,14 +13,16 @@ test('runs a page object compiled from .utam.json: compose, args, filters, impli
   await app.addItem('buy milk');
   await app.addItem('walk the dog');
 
-  // Items render 300ms after the click; the filter method exercises implicit-wait polling.
+  // Items render 300ms after the click. UTAM filters apply once (no retry),
+  // so wait for both items before filtering — same pattern as on WebdriverIO.
+  await expect.poll(async () => (await app.getTodoItems()).length).toBe(2);
+
   const milk = await app.getTodoItemByText('milk');
   expect(await milk.getText()).toBe('buy milk');
   const dog = await app.getTodoItemByText('dog');
   expect(await dog.getText()).toBe('walk the dog');
 
   expect(await app.getCount()).toBe('2');
-  expect(await app.getTodoItems()).toHaveLength(2);
 });
 
 test('editable element supports typing with real key events', async ({ utam }) => {

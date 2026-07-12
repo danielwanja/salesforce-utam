@@ -1,7 +1,33 @@
 {
   "name": "playwright-utam",
-  "version": "0.0.1",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Run UTAM page objects on Playwright — Salesforce's UI Test Automation Model on Playwright's runner",
+  "keywords": [
+    "utam",
+    "playwright",
+    "salesforce",
+    "testing",
+    "e2e",
+    "page-object",
+    "page-object-model",
+    "shadow-dom",
+    "lwc"
+  ],
+  "license": "MIT",
+  "author": "Daniel Wanja",
+  "homepage": "https://github.com/danielwanja/salesforce-utam/tree/main/packages/playwright-utam#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielwanja/salesforce-utam.git",
+    "directory": "packages/playwright-utam"
+  },
+  "bugs": {
+    "url": "https://github.com/danielwanja/salesforce-utam/issues"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
