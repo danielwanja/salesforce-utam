@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>slow-loading fixture</title>
+  </head>
+  <body>
+    <h1>Slow page fixture</h1>
+    <main class="app">
+      <div class="boot-spinner">loading…</div>
+    </main>
+    <script>
+      // The app content appears only after a boot delay; a beforeLoad
+      // interception must wait for the spinner to disappear.
+      class UtamGreeting extends HTMLElement {
+        connectedCallback() {
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.innerHTML = '<p class="greeting">ready to test</p>';
+        }
+      }
+      customElements.define('utam-greeting', UtamGreeting);
+
+      setTimeout(() => {
+        document.querySelector('.boot-spinner').remove();
+        document.querySelector('main.app').appendChild(document.createElement('utam-greeting'));
+      }, 600);
+    </script>
+  </body>
+</html>

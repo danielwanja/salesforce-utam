@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>slot / container fixture</title>
+  </head>
+  <body>
+    <h1>Slot fixture</h1>
+    <!-- The card renders a default slot; its light-DOM filler is a whole
+         other component, accessed via a UTAM container element. -->
+    <utam-card>
+      <utam-todo-app></utam-todo-app>
+    </utam-card>
+    <script>
+      class UtamCard extends HTMLElement {
+        connectedCallback() {
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.innerHTML = `
+            <div class="card">
+              <h2 class="card-title">Card</h2>
+              <slot></slot>
+            </div>`;
+        }
+      }
+      customElements.define('utam-card', UtamCard);
+
+      // Same shadow todo app as todo.html (items render async after 300ms).
+      class UtamTodoApp extends HTMLElement {
+        connectedCallback() {
+          const shadow = this.attachShadow({ mode: 'open' });
+          shadow.innerHTML = `
+            <div class="wrapper">
+              <input class="new-todo" placeholder="What needs doing?" />
+              <button type="button" class="add">Add</button>
+              <span class="count">0</span>
+              <ul class="list"></ul>
+            </div>`;
+          shadow.querySelector('.add').addEventListener('click', () => {
+            const input = shadow.querySelector('.new-todo');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            setTimeout(() => {
+              const li = document.createElement('li');
+              li.className = 'todo-item';
+              li.textContent = text;
+              shadow.querySelector('.list').appendChild(li);
+              shadow.querySelector('.count').textContent = String(
+                shadow.querySelectorAll('li.todo-item').length
+              );
+            }, 300);
+          });
+        }
+      }
+      customElements.define('utam-todo-app', UtamTodoApp);
+    </script>
+  </body>
+</html>

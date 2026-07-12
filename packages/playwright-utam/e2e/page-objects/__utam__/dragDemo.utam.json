@@ -1,0 +1,36 @@
+{
+  "description": {
+    "text": [
+      "Selector: div.drag-demo.",
+      "Test-only page object for draggable actions (dragAndDrop / dragAndDropByOffset)."
+    ]
+  },
+  "root": true,
+  "selector": {
+    "css": "div.drag-demo"
+  },
+  "elements": [
+    {
+      "name": "box",
+      "public": true,
+      "type": ["draggable"],
+      "selector": {
+        "css": "div.drag-box"
+      }
+    },
+    {
+      "name": "dropZone",
+      "public": true,
+      "selector": {
+        "css": "div.drop-zone"
+      }
+    },
+    {
+      "name": "status",
+      "public": true,
+      "selector": {
+        "css": "p.status"
+      }
+    }
+  ]
+}

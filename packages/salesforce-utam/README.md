@@ -3,7 +3,7 @@
 Salesforce testing for [Playwright](https://playwright.dev), built on
 [`playwright-utam`](../playwright-utam): passwordless org authentication through the
 `sf` CLI, Lightning-aware fixtures and navigation, and the full
-[UTAM](https://utam.dev) page-object ecosystem.
+[UTAM](https://developer.salesforce.com/docs/platform/utam) page-object ecosystem.
 
 ## Usage
 

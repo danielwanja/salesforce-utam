@@ -1,0 +1,38 @@
+{
+  "description": {
+    "text": [
+      "Selector: utam-greeting.",
+      "Test-only page object reading shadow text; also used as a container filler type."
+    ]
+  },
+  "root": true,
+  "exposeRootElement": true,
+  "selector": {
+    "css": "utam-greeting"
+  },
+  "methods": [
+    {
+      "name": "getGreetingText",
+      "description": {
+        "text": ["Get the greeting text from the shadow root"],
+        "return": "string"
+      },
+      "compose": [
+        {
+          "element": "greetingText",
+          "apply": "getText"
+        }
+      ]
+    }
+  ],
+  "shadow": {
+    "elements": [
+      {
+        "name": "greetingText",
+        "selector": {
+          "css": "p.greeting"
+        }
+      }
+    ]
+  }
+}

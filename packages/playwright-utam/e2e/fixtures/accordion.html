@@ -10,9 +10,15 @@
   <body>
     <h1>Accordion fixture</h1>
     <lightning-accordion>
-      <lightning-accordion-section data-label="Section A">Content A</lightning-accordion-section>
-      <lightning-accordion-section data-label="Section B">Content B</lightning-accordion-section>
-      <lightning-accordion-section data-label="Section C">Content C</lightning-accordion-section>
+      <lightning-accordion-section data-label="Section A">
+        <div><span class="content-text">Content A</span></div>
+      </lightning-accordion-section>
+      <lightning-accordion-section data-label="Section B">
+        <div><span class="content-text">Content B</span></div>
+      </lightning-accordion-section>
+      <lightning-accordion-section data-label="Section C">
+        <div><span class="content-text">Content C</span></div>
+      </lightning-accordion-section>
     </lightning-accordion>
     <script>
       // Minimal stand-in for the lightning-accordion-section LWC: same shadow DOM

@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>drag and drop fixture</title>
+    <style>
+      .drag-demo { position: relative; width: 600px; height: 300px; border: 1px solid #ccc; }
+      .drag-box {
+        position: absolute; left: 20px; top: 20px; width: 60px; height: 60px;
+        background: steelblue; cursor: grab; user-select: none;
+      }
+      .drop-zone {
+        position: absolute; left: 400px; top: 100px; width: 140px; height: 140px;
+        border: 2px dashed gray;
+      }
+      .drop-zone.over { border-color: green; }
+    </style>
+  </head>
+  <body>
+    <h1>Drag fixture</h1>
+    <div class="drag-demo">
+      <div class="drag-box"></div>
+      <div class="drop-zone"></div>
+      <p class="status">idle</p>
+    </div>
+    <script>
+      const box = document.querySelector('.drag-box');
+      const zone = document.querySelector('.drop-zone');
+      const status = document.querySelector('.status');
+      let dragging = false;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      function boxCenterInZone() {
+        const b = box.getBoundingClientRect();
+        const z = zone.getBoundingClientRect();
+        const cx = b.left + b.width / 2;
+        const cy = b.top + b.height / 2;
+        return cx >= z.left && cx <= z.right && cy >= z.top && cy <= z.bottom;
+      }
+
+      box.addEventListener('mousedown', (e) => {
+        dragging = true;
+        const rect = box.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        status.textContent = 'dragging';
+      });
+      document.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const parent = box.parentElement.getBoundingClientRect();
+        box.style.left = e.clientX - parent.left - offsetX + 'px';
+        box.style.top = e.clientY - parent.top - offsetY + 'px';
+        zone.classList.toggle('over', boxCenterInZone());
+      });
+      document.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        status.textContent = boxCenterInZone() ? 'dropped-on-target' : 'dropped-outside';
+      });
+    </script>
+  </body>
+</html>

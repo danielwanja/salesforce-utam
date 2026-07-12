@@ -1,0 +1,20 @@
+{
+  "description": {
+    "text": [
+      "Selector: utam-card.",
+      "Test-only page object for the default-slot container pattern:",
+      "the container element has no selector, so it uses ':scope > *:first-child'."
+    ]
+  },
+  "root": true,
+  "selector": {
+    "css": "utam-card"
+  },
+  "elements": [
+    {
+      "type": "container",
+      "name": "slotContent",
+      "public": true
+    }
+  ]
+}

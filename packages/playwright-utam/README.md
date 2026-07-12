@@ -1,6 +1,7 @@
 # playwright-utam
 
-Run [UTAM](https://utam.dev) page objects on [Playwright](https://playwright.dev).
+Run [UTAM](https://developer.salesforce.com/docs/platform/utam) page objects on
+[Playwright](https://playwright.dev).
 
 This package implements `@utam/core`'s `Driver` and `Element` contracts over Playwright's
 `Page`/`ElementHandle` APIs. Compiled UTAM page objects depend only on those contracts, so
@@ -39,4 +40,6 @@ const accordion = await utam.load(Accordion);
   `pollingInterval` mirror UTAM's WebdriverIO service defaults.
 - **Web only**: mobile (Appium) contexts are not supported.
 - The `e2e/` directory contains the adapter's own test suite, including a full
-  `.utam.json → utam compiler → Playwright` pipeline example.
+  `.utam.json → utam compiler → Playwright` pipeline example and coverage for every
+  documented UTAM pattern: shadow boundaries, filters, compose, frames, slots/containers,
+  draggable actions, stale-element recovery, and `beforeLoad` interception.
