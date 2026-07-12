@@ -43,7 +43,9 @@
   },
   "scripts": {
     "compile:pos": "utam -c e2e/utam.config.json",
-    "e2e": "npm run compile:pos && playwright test -c e2e/playwright.config.ts"
+    "e2e": "npm run compile:pos && playwright test -c e2e/playwright.config.ts",
+    "e2e:headed": "npm run compile:pos && playwright test -c e2e/playwright.config.ts --headed",
+    "e2e:ui": "npm run compile:pos && playwright test -c e2e/playwright.config.ts --ui"
   },
   "dependencies": {
     "@utam/core": "^3.3.0",
